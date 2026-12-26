@@ -1,0 +1,11 @@
+{
+  "name": "Wolfpoint — Field Operations",
+  "short_name": "Wolfpoint",
+  "description": "A two-operation cooperative tactical adventure.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#101813",
+  "theme_color": "#101813",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

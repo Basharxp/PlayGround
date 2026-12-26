@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101813">
+  <meta name="description" content="A two-operation cooperative tactical adventure. Find your contact, complete the mission, and get out together.">
+  <title>WOLFPOINT — Covert Operations</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Wolfpoint home"><span class="brand-mark">W</span><span>WOLF<span class="brand-light">POINT</span><small>FIELD OPERATIONS</small></span></a>
+      <div class="top-status"><span class="live-dot"></span><span id="net-label">FIELD LINK READY</span></div>
+      <button class="icon-btn" id="sound-btn" aria-label="Toggle sound" title="Sound on">♫</button>
+    </header>
+    <section class="game-layout">
+      <aside class="sidebar">
+        <div class="eyebrow">CAMPAIGN <span>01 / 02</span></div>
+        <h1>THE<br><em>WOLF</em><br>PROTOCOL</h1>
+        <p class="intro">Two operations. One crew. No one gets left behind.</p>
+        <div class="op-list">
+          <button class="op-card selected" data-mission="0"><span class="op-num">01</span><span><b>THE QUIET BORDER</b><small>Dustline · Nightfall</small></span><span class="op-state">ACTIVE</span></button>
+          <button class="op-card locked" data-mission="1"><span class="op-num">02</span><span><b>BLACK MERIDIAN</b><small>Highland · Dawn</small></span><span class="lock-icon">◈</span></button>
+        </div>
+        <div class="mission-note"><span class="note-icon">✳</span><div><b>FIELD BRIEF</b><p id="brief-text">Locate your contact, disable the relay, then escort the source to extraction.</p></div></div>
+        <div class="side-bottom"><div class="crew-line"><span class="avatar">K</span><span><b id="player-name">KARA</b><small id="crew-state">FIELD LEAD · SOLO</small></span><button class="edit-name" id="name-btn" aria-label="Change callsign">✎</button></div><div class="side-foot"><span>OPERATIONAL BUILD</span><span>v1.2.4</span></div></div>
+      </aside>
+      <section class="play-area">
+        <div class="game-frame">
+          <canvas id="game" aria-label="Wolfpoint tactical game"></canvas>
+          <div class="game-vignette"></div>
+          <div class="hud-top">
+            <div class="hud-mission"><span class="mission-chip" id="mission-chip">OP 01</span><div><b id="hud-title">THE QUIET BORDER</b><small id="zone-name">DUSTLINE OUTSKIRTS</small></div></div>
+            <div class="hud-right"><div class="alive-pill"><span class="live-dot"></span><span id="enemy-count">HOSTILES 08</span></div><button class="pause-btn" id="pause-btn" aria-label="Pause">Ⅱ</button></div>
+          </div>
+          <div class="hud-bottom"><div class="health-wrap"><div class="health-top"><span>VITALS</span><b id="health-value">100</b></div><div class="health-track"><i id="health-bar"></i></div></div><div class="ammo-wrap"><span>PRIMARY</span><b><span id="ammo-value">∞</span><small> / 30</small></b></div><div class="objective-mini"><span class="objective-dot"></span><span id="objective-label">FIND YOUR CONTACT</span></div></div>
+          <div class="objective-banner" id="objective-banner"><span class="banner-star">✳</span><div><small>NEW OBJECTIVE</small><b id="banner-title">Find the contact point</b></div><button id="banner-close" aria-label="Dismiss">×</button></div>
+          <div class="overlay" id="start-overlay"><div class="overlay-card"><div class="wolf-symbol">⌁</div><div class="eyebrow">CO-OP TACTICAL ADVENTURE</div><h2>ENTER THE<br><em>FIELD</em></h2><p id="start-copy">A source is waiting in the old quarter. Get them out before the relay goes dark.</p><div class="start-actions"><button class="primary-btn" id="deploy-btn">DEPLOY SOLO <span>→</span></button><button class="secondary-btn" id="host-btn">HOST CO-OP <span>↗</span></button><button class="secondary-btn" id="join-btn">JOIN A CREW <span>⌁</span></button></div><div class="coop-code" id="coop-panel" hidden><label for="coop-code">YOUR CONTACT CODE</label><div class="code-row"><input id="coop-code" readonly><button id="copy-code">COPY</button></div><p id="coop-status">Share the code with your partner. They can join from the title screen.</p></div><div class="control-hint"><span>W A S D</span> MOVE <i>·</i> <span>MOUSE</span> AIM & FIRE <i>·</i> <span>E</span> INTERACT</div></div></div>
+          <div class="modal-overlay" id="pause-overlay" hidden><div class="modal-card"><button class="modal-x" data-close>×</button><div class="eyebrow">FIELD MENU</div><h2>PAUSED</h2><p>Take a breath. Your crew is holding position.</p><button class="primary-btn" id="resume-btn">RETURN TO FIELD <span>→</span></button><button class="secondary-btn" id="restart-btn">RESTART OPERATION</button></div></div>
+          <div class="modal-overlay" id="join-overlay" hidden><div class="modal-card"><button class="modal-x" data-close>×</button><div class="eyebrow">SECURE CONTACT</div><h2>JOIN YOUR<br><em>CREW</em></h2><p>Enter the six-character contact code shared by your field lead.</p><input class="join-input" id="join-code" maxlength="6" placeholder="A7K2QF" autocomplete="off"><button class="primary-btn" id="connect-btn">CONNECT <span>→</span></button><small class="connect-status" id="connect-status">A network connection is required for online co-op.</small></div></div>
+          <div class="modal-overlay" id="end-overlay" hidden><div class="modal-card end-card"><div class="eyebrow" id="end-eyebrow">OPERATION COMPLETE</div><h2 id="end-title">SOURCE<br><em>SECURED</em></h2><p id="end-copy">You brought everyone home. The crew moves as one.</p><button class="primary-btn" id="continue-btn">NEXT OPERATION <span>→</span></button><button class="secondary-btn" id="replay-btn">PLAY AGAIN</button></div></div>
+          <div class="toast" id="toast" aria-live="polite"></div>
+          <div class="touch-controls" id="touch-controls"><div class="stick-zone" id="stick-zone"><div class="stick-base"><i id="stick-knob"></i></div></div><button class="touch-fire" id="touch-fire">FIRE</button><button class="touch-interact" id="touch-interact">USE</button></div>
+        </div>
+        <footer class="game-footer"><span><i class="keycap">WASD</i> MOVE <i class="keycap">E</i> INTERACT <i class="keycap">SHIFT</i> SPRINT</span><span class="footer-contact"><i></i> CONTACT POINTS ARE SAFE ZONES</span><span>CO-OP <b id="footer-coop">STANDBY</b></span></footer>
+      </section>
+    </section>
+  </main>
+  <script>if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
+</body>
+</html>
